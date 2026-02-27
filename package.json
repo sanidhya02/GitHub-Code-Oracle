@@ -1,0 +1,146 @@
+{
+  "name": "github-code-oracle",
+  "displayName": "GitHub Code Oracle",
+  "description": "AI-powered autocomplete from any GitHub user's repositories. Fetches code, creates embeddings, and suggests similar functions as you type.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "githubCodeOracle.connectGitHub",
+        "title": "GitHub Code Oracle: Connect to GitHub User"
+      },
+      {
+        "command": "githubCodeOracle.indexRepos",
+        "title": "GitHub Code Oracle: Index Repositories"
+      },
+      {
+        "command": "githubCodeOracle.searchFunction",
+        "title": "GitHub Code Oracle: Search Functions"
+      },
+      {
+        "command": "githubCodeOracle.clearIndex",
+        "title": "GitHub Code Oracle: Clear Index"
+      },
+      {
+        "command": "githubCodeOracle.showStatus",
+        "title": "GitHub Code Oracle: Show Index Status"
+      },
+      {
+        "command": "githubCodeOracle.setOpenAIKey",
+        "title": "GitHub Code Oracle: Set OpenAI API Key"
+      }
+    ],
+    "configuration": {
+      "title": "GitHub Code Oracle",
+      "properties": {
+        "githubCodeOracle.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token for accessing repositories"
+        },
+        "githubCodeOracle.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key for generating embeddings"
+        },
+        "githubCodeOracle.targetUsername": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub username whose repos to index"
+        },
+        "githubCodeOracle.maxRepos": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum number of repositories to index"
+        },
+        "githubCodeOracle.similarityThreshold": {
+          "type": "number",
+          "default": 0.65,
+          "description": "Minimum cosine similarity score (0-1) for suggesting functions"
+        },
+        "githubCodeOracle.maxSuggestions": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum number of autocomplete suggestions"
+        },
+        "githubCodeOracle.fileExtensions": {
+          "type": "array",
+          "default": [
+            ".js",
+            ".ts",
+            ".jsx",
+            ".tsx",
+            ".py",
+            ".java",
+            ".go",
+            ".rs",
+            ".cpp",
+            ".c",
+            ".cs",
+            ".rb",
+            ".php",
+            ".swift",
+            ".kt"
+          ],
+          "description": "File extensions to scan for functions"
+        },
+        "githubCodeOracle.embeddingProvider": {
+          "type": "string",
+          "enum": [
+            "openai",
+            "local"
+          ],
+          "default": "local",
+          "description": "Embedding provider: 'openai' uses OpenAI API, 'local' uses built-in TF-IDF (no API key needed)"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "github-code-oracle",
+          "title": "GitHub Code Oracle",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "github-code-oracle": [
+        {
+          "id": "githubCodeOracle.indexedFunctions",
+          "name": "Indexed Functions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "ignore": "^5.3.0"
+  }
+}
